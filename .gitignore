@@ -1,0 +1,90 @@
+# ──────────────── Snakemake ────────────────
+.snakemake/
+results/
+logs/
+*.snakemake.log
+.snakemake.log
+.snakemake_timestamp
+
+# ──────────────── Données / sorties pipeline ────────────────
+# Fichiers volumineux à ne jamais committer
+*.bam
+*.bai
+*.csi
+*.cram
+*.crai
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sam
+*.vcf
+*.vcf.gz
+*.vcf.gz.tbi
+*.vcf.bgz
+*.vcf.bgz.tbi
+*.bcf
+*.bcf.csi
+*.mpileup
+*.mpileup.gz
+*.bed.gz
+*.bed.gz.tbi
+*.fa
+*.fasta
+*.fai
+*.dict
+*.2bit
+
+# Sauf : ressources de référence légères versionnées
+!ressources/**/*.tsv
+!ressources/**/*.txt
+!config/**/*.bed
+!config/**/*.tsv
+
+# ──────────────── R ────────────────
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+*.RDS
+
+# ──────────────── Python ────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# ──────────────── Conda / mamba ────────────────
+.conda/
+envs/
+*.conda-lock.yml.lock
+
+# ──────────────── Cluster / SLURM ────────────────
+slurm-*.out
+slurm-*.err
+*.sbatch.log
+.slurm/
+
+# ──────────────── Editeurs / OS ────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.~lock.*
+
+# ──────────────── Divers ────────────────
+tmp/
+temp/
+scratch/
+scripts_old/
+"Sans titre"

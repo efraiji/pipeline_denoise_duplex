@@ -1,0 +1,11 @@
+executor: slurm
+jobs: 100
+
+default-resources:
+- slurm_account='def-acheng_cpu'
+- slurm_partition='default'
+- mem_mb=124G
+- runtime=1100
+- cpus_per_task=8
+
+slurm-keep-successful-logs: true

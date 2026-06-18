@@ -1,0 +1,14 @@
+version,germline,filtres,nb_mut,cos_sim
+v1,orl_300120_moh15_tp0.germline.vcf.gz,MQ60 BQ40 BP20,9239,0.7958
+v2,MoHQ-CM-5-15.ensemble.germline.vt.annot.vcf.gz,MQ60 BQ40 BP20,5055,0.7867
+v3,orl_300120_moh15_tp0.germline.vcf.gz,MQ60 BQ40 BP20 AS130 NM6 MIN_AS_XS50 NOXA,1302,0.8346
+v4,orl_300120_moh15_tp0.germline.vcf.gz,MQ60 BQ40 BP20 AS130 NM8 MIN_AS_XS50 NOXA cM2,423,0.77
+v6,orl_300120_moh15_tp0.germline.vcf.gz,MQ60 BQ40 BP20 NM8 MIN_AS_XS50 NOXA cM2,1153,0.8033
+v7,orl_300120_moh15_tp0.germline.vcf.gz,MQ60 BQ40 BP20 NM8 NOXA,3588,0.8115
+v8,orl_300120_moh15_tp0.germline.vcf.gz,MQ60 BQ40 BP20 NOXA NM6,2731,0.8165
+v9,orl_300120_moh15_tp0.germline.vcf.gz,MQ60 BQ40 BP20 NM8 NOXA NM6 MIN_AS_XS50,2718,0.8173
+v_dupcaller,,dupcaller_default,716,0.8539
+
+
+
+

@@ -1,0 +1,142 @@
+############################################
+# config.yaml — Duplex cfDNA pipeline
+############################################
+
+# ── Samples ──────────────────────────────
+# Single sample run:
+  # snakemake --config sample="poumon_600238_tp0"
+# Multi-sample (defined here):
+samples:
+  # - poumon_600008_tp0
+  # - poumon_600017_tp0
+  # - poumon_600025_tp0
+  # - poumon_600026_tp0
+  # - poumon_600044_tp0
+  # - poumon_600149_tp0
+  # - poumon_600152_tp0
+  # - poumon_600180_tp0
+  # - poumon_600196_tp0
+  # - poumon_600215_tp0
+  # - poumon_600234_tp0
+  # - poumon_600238_tp0
+  # - poumon_600309_tp0
+  - poumon_600386_tp0
+  # - poumon_600414_tp0
+  # - poumon_600584_tp0
+
+  # - orl_300066_moh7_tp0
+  # - orl_300120_moh15_tp0
+  # - orl_300332_moh151_tp0
+
+
+# ── Cosine similarity cfDNA vs tumeur ────────────────────────
+# Matrice 96 trinucléotides de la tumeur appariée (générée par mutational_matrix.R)
+# Laisser vide ou absent pour désactiver la règle cosine_similarity
+tumor_matrices:
+  orl_300332_moh151_tp0: "results/orl_300332_moh151_tp0/signatures/moh151_ds_SBS96_cosmic.tsv"  
+
+# ── Reference ────────────────────────────
+ref: "/home/elenaf/links/projects/def-acheng/elenaf/pipeline/resources/hg38/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna"
+blacklist_bed: "/home/elenaf/links/projects/def-acheng/elenaf/pipeline_denoise_duplex/ressources/combined_blacklist.bed"
+
+# ── Input BAMs ───────────────────────────
+input_bam_dir: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results"
+
+input_bams:
+  poumon_600008_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600008_tp0/poumon_600008_tp0.marked.bam"
+  poumon_600017_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600017_tp0/poumon_600017_tp0.marked.bam"
+  poumon_600025_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600025_tp0/poumon_600025_tp0.marked.bam"
+  poumon_600026_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600026_tp0/poumon_600026_tp0.marked.bam"
+  poumon_600044_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600044_tp0/poumon_600044_tp0.marked.bam"
+  poumon_600149_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600149_tp0/poumon_600149_tp0.marked.bam"
+  poumon_600152_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600152_tp0/poumon_600152_tp0.marked.bam"
+  poumon_600180_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600180_tp0/poumon_600180_tp0.marked.bam"
+  poumon_600196_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600196_tp0/poumon_600196_tp0.marked.bam"
+  poumon_600215_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600215_tp0/poumon_600215_tp0.marked.bam"
+  poumon_600234_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600234_tp0/poumon_600234_tp0.marked.bam"
+  poumon_600238_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600238_tp0/poumon_600238_tp0.marked.bam"
+  poumon_600309_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600309_tp0/poumon_600309_tp0.marked.bam"
+  poumon_600386_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600386_tp0/poumon_600386_tp0.marked.bam"
+  poumon_600414_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600414_tp0/poumon_600414_tp0.marked.bam"
+  poumon_600584_tp0: "/home/elenaf/links/projects/def-acheng/projects/poumon/cfdna/results/poumon_600584_tp0/poumon_600584_tp0.marked.bam"
+  
+# Must have RX tag (UMI) already trimmed and added
+
+# ── Germline VCFs (per sample) ───────────
+# If matched PBMC VCF exists per sample, set use_matched_normal: true
+# Otherwise set path to a cohort germline VCF
+use_matched_normal: true
+germline_vcf: "/home/elenaf/links/projects/def-acheng/data/ORL/tumors_sharing/genpipes_vcfs/MoHQ-CM-5-151.ensemble.germline.vt.annot.vcf.gz"
+# germline_vcf: "/home/elenaf/links/projects/def-acheng/elenaf/pipeline_denoise_duplex/results/orl_300066_moh7_tp0/germline/orl_300066_moh7_tp0.germline.haplotype.vcf.gz"
+
+
+# BAM normal (PBMC) par échantillon
+# Requis uniquement si use_matched_normal: true
+normal_bams:
+  orl_300332_moh151_tp0: "/home/elenaf/links/projects/def-acheng/data/ORL/tumors_sharing/MoHQ-CM-5-151-401055-1DN.bam"
+
+# ── gnomAD blacklist ──────────────────────
+gnomad_vcf: /path/to/gnomad.genomes.v3.1.2.sites.AF0.001.vcf.gz
+
+# ── Mutational signatures ─────────────────
+# For LUNG cancer: APOBEC (SBS2/SBS13) + tobacco (SBS4)
+signatures: ["SBS2", "SBS13", "SBS4", "SBS7a", "SBS7b"]
+
+# ── fgbio ─────────────────────────────────
+fgbio_jar: ~/bin/fgbio-4.0.0.jar
+
+# ── Threads & memory ─────────────────────
+threads_umi:    16
+threads_align:   8
+threads_dedup:   8
+threads_stats:   4
+
+mem_umi:    "120G"
+mem_align:  "64G"
+mem_dedup:  "32G"
+mem_mpileup: "16G"
+mem_variants: "16G"
+mem_signatures: "32G"
+
+# ── Filtering parameters ─────────────────
+trim_bp:        20     # trim N bp from each end of fragment
+min_mapq:       60     # minimum mapping quality
+min_bq:         40     # minimum base quality
+MAX_NM:          6     # maximum edit distance (NM tag)
+MIN_AS:         130    #Alignment Score — score d'alignement BWA. Plus élevé = meilleur alignement 
+MIN_AS_XS:       50    # valeur par défaut de DupCaller
+max_tlen:       200    # maximum template length (cfDNA)
+MIN_CM:           2    #Consensus Min depth — profondeur minimale de reads bruts à n'importe quelle position du consensus. Indique la qualité du consensus duplex
+
+
+max_af_germline: 0.3  # AF threshold to exclude germline
+
+
+# Filtres BAM
+# trim_bp:     10    # était 20 — trop agressif pour cfDNA court
+# min_mapq:    60    # garder — standard
+# min_bq:      30    # était 40 — un peu moins strict
+# MAX_NM:       5    # était 8 — plus strict pour réduire les artefacts
+# MIN_AS:       50   # était 130 — c'était le gros problème (-69% reads !)
+# MIN_AS_XS:    30   # était 50 — un peu plus permissif
+# MIN_CM:        2   # garder — bon compromis
+# max_tlen:    350   # était 200 — cfDNA peut aller jusqu'à 350 bp
+# # max_soft_clip = 10 -5  filtre sur le soft-clipping
+
+ # if (tlen > 0 && tlen < {MIN_TLEN}) next
+                # if (tlen   > {MAX_TLEN})           next
+                # if (sc     > {MAX_SOFT_CLIP})      next
+                # if (as_val < {MIN_AS})             next
+                # if (xs_val >= 0 && (as_val - xs_val) < {MIN_AS_XS}) next
+                # if (cm     <= {MIN_CM})            next
+
+                # if (has_xa)                        next
+                # if (nm     > {MAX_NM})             next
+                # if (cm     < {MIN_CM})             next
+                # if (as_val < {MIN_AS})             next
+                # if (tlen > 0 && tlen < {MIN_TLEN}) next
+                # if (tlen   > {MAX_TLEN})           next
+                # if (sc     > {MAX_SOFT_CLIP})      next
+
+                #if (as_val < {MIN_AS})                              next
+                # if (xs_val >= 0 && (as_val - xs_val) < {MIN_AS_XS}) next
